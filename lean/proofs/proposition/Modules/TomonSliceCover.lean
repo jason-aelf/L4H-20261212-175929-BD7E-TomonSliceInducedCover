@@ -253,10 +253,10 @@ private theorem rank_prev (hm : 0 < m) {j : ℕ} (hj₁ : 1 ≤ j) (hj₂ : j �
   simpa only [Nat.sub_add_cancel hj₁] using
     step_div seed hm h (rankGood seed hm (j - 1) (Nat.le_of_lt h)) x
 
-private def InSlice (j block tag : ℕ) (x : Fin (m ^ k)) : Prop :=
+def InSlice (j block tag : ℕ) (x : Fin (m ^ k)) : Prop :=
   blockAt m j x = block ∧ TomonSlicePermutation m k seed (j - 1) x = tag
 
-private theorem sliceCover_iff (hm : 0 < m) {j : ℕ} (hj₁ : 1 ≤ j) (hj₂ : j ≤ k)
+theorem sliceCover_iff (hm : 0 < m) {j : ℕ} (hj₁ : 1 ≤ j) (hj₂ : j ≤ k)
     {block tag : ℕ} {x y : Fin (m ^ k)}
     (hx : InSlice seed j block tag x) (hy : InSlice seed j block tag y) :
     TomonPermutationCover (TomonSlicePermutation m k seed k) x y ↔
@@ -282,13 +282,5 @@ private theorem sliceCover_iff (hm : 0 < m) {j : ℕ} (hj₁ : 1 ≤ j) (hj₂ :
     rw [rank_prev seed hm hj₁ hj₂ x, rank_prev seed hm hj₁ hj₂ a, hx.2] at hlow'
     rw [rank_prev seed hm hj₁ hj₂ a, rank_prev seed hm hj₁ hj₂ y, hy.2] at hhigh'
     exact hgap a ⟨hb, le_antisymm hhigh' hlow'⟩ hxa hay ⟨h1', h2'⟩
-
-theorem induced : wishpool_target_prop := by
-  intro k _ _
-  dsimp only
-  intro seed j hj₁ hj₂ block tag _ _ x y hx hy
-  have hm : 0 < (2 : ℕ) ^ (k / 2) := by positivity
-  exact or_congr (sliceCover_iff seed hm hj₁ hj₂ hx hy)
-    (sliceCover_iff seed hm hj₁ hj₂ hy hx)
 
 end TomonProof
